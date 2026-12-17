@@ -2,13 +2,13 @@
 // Ficha de caso de exito: la columna lateral llega por props y el relato
 // por <slot>, para que cada página pueda escribirlo con su propio formato.
 interface Props {
-  sector: string;
-  nombre: string;
-  resumen: string;
-  metricas: { etiqueta: string; valor: string }[];
+  sector: string
+  nombre: string
+  resumen: string
+  metricas: { etiqueta: string; valor: string }[]
 }
 
-const { sector, nombre, resumen, metricas } = Astro.props;
+const { sector, nombre, resumen, metricas } = Astro.props
 ---
 
 <article class="caso" data-revelar>
@@ -18,7 +18,10 @@ const { sector, nombre, resumen, metricas } = Astro.props;
     <p class="caso__resumen">{resumen}</p>
     <dl class="caso__metricas">
       {metricas.map((metrica) => (
-        <div><dt>{metrica.etiqueta}</dt><dd>{metrica.valor}</dd></div>
+        <div>
+          <dt>{metrica.etiqueta}</dt>
+          <dd>{metrica.valor}</dd>
+        </div>
       ))}
     </dl>
   </div>

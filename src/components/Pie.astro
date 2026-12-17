@@ -1,10 +1,10 @@
 ---
-import Marca from './Marca.astro';
-import { ruta } from '../lib/ruta.js';
+import Marca from './Marca.astro'
+import { ruta } from '../lib/ruta.js'
 
 // Año del despliegue como valor inicial; src/scripts/anio.js lo actualiza en el
 // navegador para que no se quede congelado hasta el siguiente build.
-const anio = new Date().getFullYear();
+const anio = new Date().getFullYear()
 
 const columnas = [
   {
@@ -24,7 +24,7 @@ const columnas = [
       { href: '/contacto#faq', texto: 'Preguntas frecuentes' },
     ],
   },
-];
+]
 ---
 
 <footer class="pie">
@@ -39,27 +39,36 @@ const columnas = [
 
       {columnas.map((columna) => (
         <div>
-          <h3 class="pie__titulo">{columna.titulo}</h3>
+          <h2 class="pie__titulo">{columna.titulo}</h2>
           <ul class="pie__lista">
             {columna.enlaces.map((enlace) => (
-              <li><a href={ruta(enlace.href)}>{enlace.texto}</a></li>
+              <li>
+                <a href={ruta(enlace.href)}>{enlace.texto}</a>
+              </li>
             ))}
           </ul>
         </div>
       ))}
 
       <div>
-        <h3 class="pie__titulo">Contacto</h3>
+        <h2 class="pie__titulo">Contacto</h2>
         <ul class="pie__lista">
-          <li><a href="mailto:hola@cauce.example">hola@cauce.example</a></li>
-          <li><a href="tel:+34900000000">+34 900 000 000</a></li>
+          <li>
+            <a href="mailto:hola@cauce.example">hola@cauce.example</a>
+          </li>
+          <li>
+            <a href="tel:+34900000000">+34 900 000 000</a>
+          </li>
           <li>Calle Ejemplo 000, Madrid</li>
         </ul>
       </div>
     </div>
 
     <div class="pie__legal">
-      <p>&copy; <span data-anio>{anio}</span> Cauce. Empresa ficticia, contenido de relleno para una demo.</p>
+      <p>
+        &copy; <span data-anio>{anio}</span> Cauce. Empresa ficticia, contenido de relleno para una
+        demo.
+      </p>
       <p>Hecho con Astro y publicado en GitHub Pages.</p>
     </div>
   </div>

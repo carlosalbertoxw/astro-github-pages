@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { ruta } from '../lib/ruta.js';
+import Base from '../layouts/Base.astro'
+import { ruta } from '../lib/ruta.js'
 
 const bloques = [
   {
@@ -56,7 +56,7 @@ const bloques = [
     ],
     meta: 'Respuesta desde 4 horas hábiles',
   },
-];
+]
 
 const integraciones = [
   'Sistema ERP',
@@ -71,7 +71,7 @@ const integraciones = [
   'Slack',
   'Microsoft Teams',
   'API propia',
-];
+]
 
 const entra = [
   'Conectores y su mantenimiento',
@@ -79,14 +79,14 @@ const entra = [
   'Paneles y alertas ilimitados',
   'Formación del equipo',
   'Actualizaciones de plataforma',
-];
+]
 
 const noEntra = [
   'Desarrollo a medida de tu ERP',
   'Limpieza histórica de más de 5 años',
   'Licencias de terceros',
   'Soporte a usuarios finales de otros sistemas',
-];
+]
 ---
 
 <Base
@@ -98,8 +98,8 @@ const noEntra = [
       <p class="antetitulo">Servicios</p>
       <h1>Lo que hacemos, sin letra pequeña</h1>
       <p class="entradilla">
-        Cuatro bloques de trabajo. Puedes contratarlos juntos o empezar solo por el primero
-        y decidir después.
+        Cuatro bloques de trabajo. Puedes contratarlos juntos o empezar solo por el primero y
+        decidir después.
       </p>
     </div>
   </section>
@@ -113,7 +113,9 @@ const noEntra = [
             <h2>{bloque.titulo}</h2>
             <p>{bloque.texto}</p>
             <ul class="lista-marcas">
-              {bloque.puntos.map((punto) => <li>{punto}</li>)}
+              {bloque.puntos.map((punto) => (
+                <li>{punto}</li>
+              ))}
             </ul>
             <p class="tarjeta__meta">{bloque.meta}</p>
           </article>
@@ -132,7 +134,9 @@ const noEntra = [
 
       <ul class="rejilla-integraciones">
         {integraciones.map((sistema) => (
-          <li><span aria-hidden="true">◆</span> {sistema}</li>
+          <li>
+            <span aria-hidden="true">◆</span> {sistema}
+          </li>
         ))}
       </ul>
     </div>
@@ -149,13 +153,17 @@ const noEntra = [
         <div class="cuadro cuadro--si" data-revelar>
           <h3>Entra en el servicio</h3>
           <ul class="lista-marcas">
-            {entra.map((item) => <li>{item}</li>)}
+            {entra.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
         <div class="cuadro cuadro--no" data-revelar>
           <h3>No entra</h3>
           <ul class="lista-cruces">
-            {noEntra.map((item) => <li>{item}</li>)}
+            {noEntra.map((item) => (
+              <li>{item}</li>
+            ))}
           </ul>
         </div>
       </div>
@@ -168,7 +176,9 @@ const noEntra = [
         <h2>Cuéntanos tu caso</h2>
         <p>Te decimos en la primera llamada si tiene sentido o no. También si no lo tiene.</p>
       </div>
-      <a class="boton boton--claro" href={ruta('/contacto')}>Hablar con el equipo</a>
+      <a class="boton boton--claro" href={ruta('/contacto')}>
+        Hablar con el equipo
+      </a>
     </div>
   </section>
 </Base>

@@ -3,14 +3,14 @@
 Sitio estático de demostración hecho con **Astro** y publicado en **GitHub Pages**
 mediante GitHub Actions.
 
-Es la web de *Cauce*, una empresa ficticia de analítica operativa: cinco páginas
+Es la web de _Cauce_, una empresa ficticia de analítica operativa: cinco páginas
 (inicio, servicios, precios, casos y contacto) más una 404, con menú responsive,
 conmutador de precios, formulario validado en el navegador y animaciones de
 aparición al hacer scroll. Todo el contenido y las cifras son inventados.
 
 ## Requisitos
 
-- Node.js 24 (la versión está fijada en `.nvmrc`; Astro 7 admite desde Node 22.12)
+- Node.js 24.16 o superior (la versión está fijada en `.nvmrc`)
 - Una cuenta de GitHub
 
 ## Desarrollo local
@@ -23,16 +23,23 @@ npm run dev
 Ojo: como `base` no es `/`, el sitio en desarrollo vive en
 http://localhost:4321/astro-github-pages/ (la raíz devuelve 404).
 
-| Comando | Qué hace |
-| --- | --- |
-| `npm run dev` | Servidor de desarrollo con recarga en caliente |
-| `npm run build` | Genera el sitio estático en `dist/` |
-| `npm run preview` | Sirve `dist/` para revisarlo antes de publicar |
+| Comando            | Qué hace                                                          |
+| ------------------ | ----------------------------------------------------------------- |
+| `npm run dev`      | Servidor de desarrollo con recarga en caliente                    |
+| `npm run build`    | Genera el sitio estático en `dist/`                               |
+| `npm run preview`  | Sirve `dist/` para revisarlo antes de publicar                    |
+| `npm run lint`     | Revisa el código con ESLint                                       |
+| `npm run format`   | Formatea el código con Prettier (`format:check` solo comprueba)   |
+| `npm test`         | Pruebas unitarias con Vitest                                      |
+| `npm run test:e2e` | Pruebas E2E con Playwright sobre `dist/` (antes, `npm run build`) |
+
+Para las pruebas E2E en local hace falta el navegador de Playwright, una sola vez:
+`npx playwright install chromium`.
 
 ## Estructura
 
 ```
-├── astro.config.mjs          # site + base (¡edítalo antes de publicar!)
+├── astro.config.mjs          # site + base + CSP (¡edítalo antes de publicar!)
 ├── public/
 │   └── favicon.svg           # se copia tal cual a la raíz del sitio
 ├── src/
@@ -60,18 +67,29 @@ http://localhost:4321/astro-github-pages/ (la raíz devuelve 404).
 │   │   └── global.css        # hoja única: tokens, layout y componentes
 │   └── lib/
 │       └── ruta.js           # enlaces internos que respetan `base`
-├── .nvmrc                    # versión de Node para desarrollo local
+├── e2e/                      # pruebas E2E (Playwright)
+├── scripts/
+│   └── servidor-pages.mjs    # sirve dist/ como GitHub Pages para las E2E
+├── .nvmrc                    # versión de Node (la usa también el workflow)
 └── .github/
-    ├── workflows/deploy.yml
+    ├── workflows/deploy.yml  # valida, despliega y fusiona los PR de Dependabot
     └── dependabot.yml        # actualizaciones mensuales de dependencias y Actions
 ```
 
 ### Cómo encaja cada pieza
 
 - **`Base.astro`** envuelve todas las páginas. Recibe `titulo`, `descripcion` y
-  un `noindex` opcional (lo usa la 404), e incluye un único `<script>` que
-  importa los módulos de `src/scripts/`. Astro los empaqueta y les pone
-  hash automáticamente.
+  un `canonica` opcional (la 404 lo pone a `false`), escribe la URL canónica y
+  Open Graph, e incluye un único `<script>` que importa los módulos de
+  `src/scripts/`. Astro los empaqueta y les pone hash automáticamente.
+- **No se indexa**: todas las páginas llevan `noindex`, porque la empresa y sus
+  datos de contacto son ficticios.
+- **Funciona sin JavaScript**: un script en el `<head>` añade la clase `js` a
+  `<html>`, y el CSS solo oculta lo que aparece al hacer scroll, o convierte el
+  menú móvil en desplegable, cuando esa clase existe.
+- **CSP**: GitHub Pages no permite cabeceras HTTP, así que `security.csp` de
+  `astro.config.mjs` escribe la política en un `<meta>` con los hashes de los
+  scripts de cada página. Por eso no hay atributos `style` en línea.
 - **Cada módulo se autodesactiva** si su HTML no está en la página, así que el
   mismo script sirve para el inicio, precios o contacto sin comprobaciones extra.
 - **El contenido repetido vive en arrays** dentro del frontmatter de cada página
@@ -87,19 +105,24 @@ de `src/lib/ruta.js`:
 
 ```astro
 ---
-import { ruta } from '../lib/ruta.js';
+import { ruta } from '../lib/ruta.js'
 ---
+
 <a href={ruta('/precios')}>Ver precios</a>
 ```
 
-Devuelve el destino tal cual si es externo (`https:`, `mailto:`, `tel:`, `#`).
+Añade la barra final que exige `trailingSlash: 'always'` (`/precios` →
+`/astro-github-pages/precios/`), así que los enlaces no pasan por la redirección
+de GitHub Pages. Devuelve el destino tal cual si es externo (`https:`, `mailto:`,
+`tel:`, `#`).
 
 ### El formulario de contacto
 
 GitHub Pages es hosting estático: no hay servidor que reciba el POST. El
 formulario valida y confirma en el navegador, a modo de demostración. Para
 recibir los mensajes de verdad, apunta el `action` a un servicio externo
-(Formspree, Basin, Getform…) y quita el `evento.preventDefault()` de
+(Formspree, Basin, Getform…), añádelo a `form-action` en la CSP de
+`astro.config.mjs` y quita el `evento.preventDefault()` y el `console.info` de
 `src/scripts/formulario.js`.
 
 ## Publicar en GitHub Pages
@@ -107,16 +130,20 @@ recibir los mensajes de verdad, apunta el `action` a un servicio externo
 ### 1. Ajusta `astro.config.mjs`
 
 ```js
-const repo = 'astro-github-pages';
+const repo = 'astro-github-pages'
 
 export default defineConfig({
-  site: `https://TU-USUARIO.github.io/${repo}`,
+  site: 'https://TU-USUARIO.github.io', // o tu dominio propio
   base: `/${repo}/`,
-});
+})
 ```
 
 - **Sitio de proyecto** (`https://tu-usuario.github.io/mi-repo`): `base: '/mi-repo/'`.
 - **Sitio de usuario** (repo llamado `tu-usuario.github.io`): `base: '/'`.
+- **Dominio propio**: si la cuenta tiene uno, `site` es ese dominio (aquí
+  `https://carlosalbertoxw.com`); `<usuario>.github.io` redirige a él.
+
+Cambia también `SITIO` en `e2e/sitio.spec.js` y `base` en `playwright.config.js`.
 
 ### 2. Sube el repositorio
 
@@ -132,13 +159,24 @@ git push -u origin main
 
 En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-A partir de ahí, cada `push` a `main` dispara `.github/workflows/deploy.yml`, que
-construye el sitio y lo despliega. El progreso se ve en la pestaña **Actions** y
-la URL final aparece en **Settings → Pages**.
+A partir de ahí, cada `push` a `main` dispara `.github/workflows/deploy.yml`. El
+job `build` pasa el lint, el formato y las pruebas unitarias, construye el sitio,
+ejecuta las pruebas E2E sobre el resultado y lo sube; `deploy` lo publica. El
+progreso se ve en la pestaña **Actions** y la URL final aparece en
+**Settings → Pages**.
 
-En los pull requests el workflow solo construye el sitio, sin desplegarlo, para
-detectar fallos antes de mergear (incluidos los PR que abre Dependabot).
-`withastro/action@v6` ya usa Node 24 por defecto, así que no hace falta indicarlo.
+En los pull requests solo se ejecuta `build`, sin desplegar.
+
+### 4. Merge automático de Dependabot
+
+Dependabot propone las actualizaciones una vez al mes: parches y menores juntos
+en un PR, y cada versión mayor en el suyo. Cuando `build` pasa en un PR de
+parches o menores de npm, el job `dependabot` lo fusiona con squash y lanza el
+despliegue de `main`. Las mayores se quedan abiertas para revisarlas a mano.
+
+Para que nada se fusione con el CI en rojo, `main` necesita una regla
+(**Settings → Rules → Rulesets**) que exija el check `build`. Conviene activar
+también **Automatically delete head branches** en **Settings → General**.
 
 ## Añadir páginas
 
@@ -151,7 +189,7 @@ Empieza copiando la cabecera de cualquier página existente:
 
 ```astro
 ---
-import Base from '../layouts/Base.astro';
+import Base from '../layouts/Base.astro'
 ---
 
 <Base titulo="Título — Cauce" descripcion="Resumen para buscadores.">
@@ -162,7 +200,7 @@ import Base from '../layouts/Base.astro';
 ```
 
 Añádela también al array `enlaces` de `src/components/Cabecera.astro` para que
-salga en el menú.
+salga en el menú, y a `RUTAS` en `e2e/sitio.spec.js` si quieres probarla.
 
 ## Licencia
 

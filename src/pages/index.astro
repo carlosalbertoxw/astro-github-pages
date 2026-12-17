@@ -1,10 +1,18 @@
 ---
-import Base from '../layouts/Base.astro';
-import { ruta } from '../lib/ruta.js';
+import Base from '../layouts/Base.astro'
+import { ruta } from '../lib/ruta.js'
 
-const logos = ['Nordvia', 'Talleres Bruma', 'Kaptur', 'Grupo Aleda', 'Onda Verde', 'Petra Logistics'];
+const logos = [
+  'Nordvia',
+  'Talleres Bruma',
+  'Kaptur',
+  'Grupo Aleda',
+  'Onda Verde',
+  'Petra Logistics',
+]
 
-const barras = [42, 58, 51, 73, 66, 88, 79, 96];
+// Barras del grafico decorativo; sus alturas estan en global.css (.grafico__barra).
+const barras = 8
 
 const pasos = [
   {
@@ -23,14 +31,14 @@ const pasos = [
     titulo: 'Adopción',
     texto: 'Formación, plantillas y acompañamiento durante los dos primeros cierres de mes.',
   },
-];
+]
 
 const metricas = [
   { valor: '14 días', etiqueta: 'Puesta en marcha media' },
   { valor: '120+', etiqueta: 'Equipos ficticios activos' },
   { valor: '6 h', etiqueta: 'Ahorradas por persona y semana' },
   { valor: '99,95 %', etiqueta: 'Disponibilidad del servicio' },
-];
+]
 ---
 
 <Base
@@ -39,24 +47,30 @@ const metricas = [
 >
   <section class="hero">
     <div class="contenedor hero__interior">
-      <div class="hero__texto" data-revelar>
+      <div class="hero__texto">
         <p class="antetitulo">Plataforma de analítica operativa</p>
         <h1>Tus datos dejan de vivir en hojas de cálculo.</h1>
         <p class="entradilla">
-          Cauce conecta tus sistemas, normaliza los eventos y entrega paneles que tu equipo
-          entiende sin necesitar a nadie de ingeniería. Puesta en marcha en dos semanas.
+          Cauce conecta tus sistemas, normaliza los eventos y entrega paneles que tu equipo entiende
+          sin necesitar a nadie de ingeniería. Puesta en marcha en dos semanas.
         </p>
         <div class="hero__acciones">
-          <a class="boton boton--primario" href={ruta('/contacto')}>Pedir una demo</a>
-          <a class="boton boton--fantasma" href={ruta('/precios')}>Ver precios</a>
+          <a class="boton boton--primario" href={ruta('/contacto')}>
+            Pedir una demo
+          </a>
+          <a class="boton boton--fantasma" href={ruta('/precios')}>
+            Ver precios
+          </a>
         </div>
         <p class="hero__nota">Sin tarjeta. Prueba de 14 días con tus propios datos.</p>
       </div>
 
-      <div class="hero__visual" data-revelar aria-hidden="true">
+      <div class="hero__visual" aria-hidden="true">
         <div class="panel">
           <div class="panel__barra">
-            <span></span><span></span><span></span>
+            <span></span>
+            <span></span>
+            <span></span>
             <p class="panel__titulo">Operaciones · últimos 30 días</p>
           </div>
           <div class="panel__cuerpo">
@@ -75,15 +89,15 @@ const metricas = [
               </div>
             </div>
             <div class="grafico">
-              {barras.map((altura, indice) => (
+              {Array.from({ length: barras }, (_, indice) => (
                 <div
-                  class:list={['grafico__barra', indice === barras.length - 1 && 'grafico__barra--activa']}
-                  style={`--altura: ${altura}%`}
+                  class:list={['grafico__barra', indice === barras - 1 && 'grafico__barra--activa']}
                 />
               ))}
             </div>
             <div class="grafico__pie">
-              <span>Sem 1</span><span>Sem 4</span>
+              <span>Sem 1</span>
+              <span>Sem 4</span>
             </div>
           </div>
         </div>
@@ -95,7 +109,9 @@ const metricas = [
     <div class="contenedor">
       <p class="franja__titulo">Equipos ficticios que ya lo usan en esta demo</p>
       <ul class="franja__logos">
-        {logos.map((logo) => <li>{logo}</li>)}
+        {logos.map((logo) => (
+          <li>{logo}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -106,8 +122,8 @@ const metricas = [
         <p class="antetitulo">Por qué Cauce</p>
         <h2>Tres problemas que resolvemos el primer mes</h2>
         <p class="entradilla">
-          No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya
-          modelados y los ajustamos a cómo trabaja tu equipo.
+          No vendemos un lienzo en blanco. Llegamos con los indicadores del sector ya modelados y
+          los ajustamos a cómo trabaja tu equipo.
         </p>
       </header>
 
@@ -120,8 +136,8 @@ const metricas = [
           </div>
           <h3>Una sola fuente de verdad</h3>
           <p>
-            Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con
-            el mismo criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
+            Conectores para ERP, CRM, almacén y hojas de cálculo. Los datos se unifican con el mismo
+            criterio, así que ventas y operaciones dejan de discutir sobre las cifras.
           </p>
         </article>
 
@@ -134,8 +150,8 @@ const metricas = [
           </div>
           <h3>Alertas que llegan a tiempo</h3>
           <p>
-            Umbrales por proceso y aviso en Slack o correo cuando algo se desvia. El turno de
-            noche se entera del problema sin esperar al informe de la mañana.
+            Umbrales por proceso y aviso en Slack o correo cuando algo se desvía. El turno de noche
+            se entera del problema sin esperar al informe de la mañana.
           </p>
         </article>
 
@@ -147,8 +163,8 @@ const metricas = [
           </div>
           <h3>Informes sin trabajo manual</h3>
           <p>
-            El comité recibe el mismo panel cada lunes, generado solo. Se acabó el becario
-            copiando celdas entre siete ficheros distintos.
+            El comité recibe el mismo panel cada lunes, generado solo. Se acabó el becario copiando
+            celdas entre siete ficheros distintos.
           </p>
         </article>
       </div>
@@ -158,7 +174,7 @@ const metricas = [
   <section class="seccion seccion--alterna">
     <div class="contenedor">
       <header class="seccion__cabecera" data-revelar>
-        <p class="antetitulo">Como funciona</p>
+        <p class="antetitulo">Cómo funciona</p>
         <h2>De la primera llamada al primer panel</h2>
       </header>
 
@@ -191,11 +207,13 @@ const metricas = [
     <div class="contenedor contenedor--estrecho">
       <figure class="cita" data-revelar>
         <blockquote>
-          Llevábamos dos años intentando montar esto por dentro. Con Cauce tuvimos el primer
-          panel útil en once días y, sobre todo, dejamos de discutir de dónde salía cada número.
+          Llevábamos dos años intentando montar esto por dentro. Con Cauce tuvimos el primer panel
+          útil en once días y, sobre todo, dejamos de discutir de dónde salía cada número.
         </blockquote>
         <figcaption>
-          <span class="cita__avatar" aria-hidden="true">MR</span>
+          <span class="cita__avatar" aria-hidden="true">
+            MR
+          </span>
           <span>
             <strong>Marta Rivas</strong>
             Directora de operaciones, Nordvia
@@ -209,9 +227,11 @@ const metricas = [
     <div class="contenedor cta__interior" data-revelar>
       <div>
         <h2>Vemos tus datos en una llamada de 30 minutos</h2>
-        <p>Sin presentación generica: trabajamos sobre un proceso real tuyo.</p>
+        <p>Sin presentación genérica: trabajamos sobre un proceso real tuyo.</p>
       </div>
-      <a class="boton boton--claro" href={ruta('/contacto')}>Reservar una demo</a>
+      <a class="boton boton--claro" href={ruta('/contacto')}>
+        Reservar una demo
+      </a>
     </div>
   </section>
 </Base>

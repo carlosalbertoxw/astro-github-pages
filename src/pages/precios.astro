@@ -1,6 +1,6 @@
 ---
-import Base from '../layouts/Base.astro';
-import { ruta } from '../lib/ruta.js';
+import Base from '../layouts/Base.astro'
+import { ruta } from '../lib/ruta.js'
 
 // Los importes viven en el HTML (data-mensual / data-anual) para que la página
 // siga siendo correcta aunque el JavaScript no llegue a ejecutarse.
@@ -51,7 +51,7 @@ const planes = [
       'Acuerdo de nivel de servicio firmado',
     ],
   },
-];
+]
 
 const filas = [
   ['Usuarios', '10', '50', 'Ilimitados'],
@@ -63,14 +63,14 @@ const filas = [
   ['Inicio de sesión único (SSO)', '—', '—', 'Sí'],
   ['Registro de auditoría', '—', '—', 'Sí'],
   ['Tiempo de respuesta de soporte', '48 h', '8 h', '4 h'],
-];
+]
 
 // Marca en verde lo incluido y en gris lo que no esta disponible.
 const claseCelda = (valor) => {
-  if (valor === '—') return 'no';
-  if (valor === 'Sí' || valor === 'Incluido') return 'si';
-  return undefined;
-};
+  if (valor === '—') return 'no'
+  if (valor === 'Sí' || valor === 'Incluido') return 'si'
+  return undefined
+}
 
 const preguntas = [
   {
@@ -93,7 +93,7 @@ const preguntas = [
     respuesta:
       'En mensual no. En anual el compromiso es de doce meses a cambio del 20 % de descuento.',
   },
-];
+]
 ---
 
 <Base
@@ -105,8 +105,8 @@ const preguntas = [
       <p class="antetitulo">Precios</p>
       <h1>Precio público, sin llamada previa</h1>
       <p class="entradilla">
-        Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias,
-        solo para la demo.
+        Todos los planes incluyen paneles ilimitados y actualizaciones. Cifras ficticias, solo para
+        la demo.
       </p>
 
       <div class="conmutador" role="group" aria-label="Periodo de facturación">
@@ -133,10 +133,10 @@ const preguntas = [
               <p class="plan__precio plan__precio--texto">{plan.precioTexto}</p>
             ) : (
               <p class="plan__precio">
-                <span class="plan__moneda">€</span><span
-                  data-precio
-                  data-mensual={plan.mensual}
-                  data-anual={plan.anual}>{plan.mensual}</span>
+                <span class="plan__moneda">€</span>
+                <span data-precio data-mensual={plan.mensual} data-anual={plan.anual}>
+                  {plan.mensual}
+                </span>
                 <span class="plan__periodo">/ mes</span>
               </p>
             )}
@@ -144,7 +144,9 @@ const preguntas = [
             {plan.nota ? (
               <p class="plan__nota">{plan.nota}</p>
             ) : (
-              <p class="plan__nota" data-nota-periodo>Facturado mensualmente</p>
+              <p class="plan__nota" data-nota-periodo>
+                Facturado mensualmente
+              </p>
             )}
 
             <a class:list={['boton', plan.cta.clase, 'boton--bloque']} href={ruta('/contacto')}>
@@ -152,7 +154,9 @@ const preguntas = [
             </a>
 
             <ul class="lista-marcas">
-              {plan.caracteristicas.map((caracteristica) => <li>{caracteristica}</li>)}
+              {plan.caracteristicas.map((caracteristica) => (
+                <li>{caracteristica}</li>
+              ))}
             </ul>
           </article>
         ))}
@@ -184,7 +188,9 @@ const preguntas = [
             {filas.map(([caracteristica, ...celdas]) => (
               <tr>
                 <th scope="row">{caracteristica}</th>
-                {celdas.map((celda) => <td class={claseCelda(celda)}>{celda}</td>)}
+                {celdas.map((celda) => (
+                  <td class={claseCelda(celda)}>{celda}</td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -217,7 +223,9 @@ const preguntas = [
         <h2>Prueba 14 días con tus datos</h2>
         <p>Sin tarjeta y sin llamada obligatoria de ventas.</p>
       </div>
-      <a class="boton boton--claro" href={ruta('/contacto')}>Empezar ahora</a>
+      <a class="boton boton--claro" href={ruta('/contacto')}>
+        Empezar ahora
+      </a>
     </div>
   </section>
 </Base>

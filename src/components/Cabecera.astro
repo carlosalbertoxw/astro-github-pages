@@ -1,6 +1,6 @@
 ---
-import Marca from './Marca.astro';
-import { ruta, esActual } from '../lib/ruta.js';
+import Marca from './Marca.astro'
+import { ruta, esActual } from '../lib/ruta.js'
 
 const enlaces = [
   { href: '/', texto: 'Inicio' },
@@ -8,23 +8,20 @@ const enlaces = [
   { href: '/precios', texto: 'Precios' },
   { href: '/casos', texto: 'Casos' },
   { href: '/contacto', texto: 'Contacto' },
-];
+]
 
-const actual = Astro.url.pathname;
+const actual = Astro.url.pathname
 ---
 
-<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<a class="skip-link" href="#contenido">
+  Saltar al contenido
+</a>
 
 <header class="cabecera">
   <div class="contenedor cabecera__interior">
     <Marca />
 
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="nav-principal"
-    >
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principal">
       <span class="visualmente-oculto">Abrir menú</span>
       <span class="nav-toggle__icono" aria-hidden="true"></span>
     </button>
@@ -42,7 +39,9 @@ const actual = Astro.url.pathname;
           </li>
         ))}
       </ul>
-      <a class="boton boton--primario boton--sm" href={ruta('/contacto')}>Pedir una demo</a>
+      <a class="boton boton--primario boton--sm" href={ruta('/contacto')}>
+        Pedir una demo
+      </a>
     </nav>
   </div>
 </header>

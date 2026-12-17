@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import Caso from '../components/Caso.astro';
-import { ruta } from '../lib/ruta.js';
+import Base from '../layouts/Base.astro'
+import Caso from '../components/Caso.astro'
+import { ruta } from '../lib/ruta.js'
 ---
 
 <Base
@@ -13,8 +13,8 @@ import { ruta } from '../lib/ruta.js';
       <p class="antetitulo">Casos de éxito</p>
       <h1>Tres implantaciones contadas de principio a fin</h1>
       <p class="entradilla">
-        Empresas, personas y cifras inventadas para esta demostración. La estructura sí es la
-        que usaríamos en un caso real: contexto, problema, solución y resultado.
+        Empresas, personas y cifras inventadas para esta demostración. La estructura sí es la que
+        usaríamos en un caso real: contexto, problema, solución y resultado.
       </p>
     </div>
   </section>
@@ -33,20 +33,19 @@ import { ruta } from '../lib/ruta.js';
       >
         <h3>El punto de partida</h3>
         <p>
-          Cada delegación llevaba su propio registro de entregas. Las cifras de la reunión
-          del lunes nunca cuadraban y el debate se iba en discutir la fuente en vez de la
-          causa.
+          Cada delegación llevaba su propio registro de entregas. Las cifras de la reunión del lunes
+          nunca cuadraban y el debate se iba en discutir la fuente en vez de la causa.
         </p>
-        <h3>Que hicimos</h3>
+        <h3>Qué hicimos</h3>
         <p>
           Conectamos los cuatro sistemas de seguimiento y acordamos una única definición de
-          <em>entrega a tiempo</em>, firmada por operaciones y por atención al cliente.
-          Sobre esa base montamos alertas por ruta con aviso al responsable de turno.
+          <em>entrega a tiempo</em>, firmada por operaciones y por atención al cliente. Sobre esa
+          base montamos alertas por ruta con aviso al responsable de turno.
         </p>
         <h3>Resultado</h3>
         <p>
-          A los tres meses las incidencias bajaron un 32 % y el comité pasó de revisar cifras
-          a revisar decisiones. La reunión del lunes dura ahora la mitad.
+          A los tres meses las incidencias bajaron un 32 % y el comité pasó de revisar cifras a
+          revisar decisiones. La reunión del lunes dura ahora la mitad.
         </p>
       </Caso>
 
@@ -62,17 +61,17 @@ import { ruta } from '../lib/ruta.js';
       >
         <h3>El punto de partida</h3>
         <p>
-          Dos plantas, dos maneras de contar la producción y diecisiete hojas de cálculo
-          enlazadas entre sí. Cuando alguien renombraba una pestaña, el cierre se caía.
+          Dos plantas, dos maneras de contar la producción y diecisiete hojas de cálculo enlazadas
+          entre sí. Cuando alguien renombraba una pestaña, el cierre se caía.
         </p>
-        <h3>Que hicimos</h3>
+        <h3>Qué hicimos</h3>
         <p>
-          Sustituimos la cadena de ficheros por cargas programadas desde el sistema de planta
-          y dejamos las reglas de cálculo versionadas, con historial de quién cambia qué.
+          Sustituimos la cadena de ficheros por cargas programadas desde el sistema de planta y
+          dejamos las reglas de cálculo versionadas, con historial de quién cambia qué.
         </p>
         <h3>Resultado</h3>
         <p>
-          El cierre bajo de nueve días a dos. El equipo de administración dedica ese tiempo a
+          El cierre bajó de nueve días a dos. El equipo de administración dedica ese tiempo a
           analizar desviaciones en lugar de a copiar celdas.
         </p>
       </Caso>
@@ -89,13 +88,13 @@ import { ruta } from '../lib/ruta.js';
       >
         <h3>El punto de partida</h3>
         <p>
-          El informe de stock llegaba los martes con datos del viernes anterior. Para cuando
-          alguien reaccionaba, la venta perdida ya no se recuperaba.
+          El informe de stock llegaba los martes con datos del viernes anterior. Para cuando alguien
+          reaccionaba, la venta perdida ya no se recuperaba.
         </p>
-        <h3>Que hicimos</h3>
+        <h3>Qué hicimos</h3>
         <p>
-          Carga horaria desde el sistema de tienda y un umbral por referencia y ubicación.
-          Cuando se cruza, el encargado recibe el aviso en el móvil con el pedido sugerido.
+          Carga horaria desde el sistema de tienda y un umbral por referencia y ubicación. Cuando se
+          cruza, el encargado recibe el aviso en el móvil con el pedido sugerido.
         </p>
         <h3>Resultado</h3>
         <p>
@@ -110,11 +109,13 @@ import { ruta } from '../lib/ruta.js';
     <div class="contenedor contenedor--estrecho">
       <figure class="cita" data-revelar>
         <blockquote>
-          Lo que más valoramos no fue el panel, sino que por fin nos obligaran a ponernos de
-          acuerdo en cómo se calcula cada cosa.
+          Lo que más valoramos no fue el panel, sino que por fin nos obligaran a ponernos de acuerdo
+          en cómo se calcula cada cosa.
         </blockquote>
         <figcaption>
-          <span class="cita__avatar" aria-hidden="true">JD</span>
+          <span class="cita__avatar" aria-hidden="true">
+            JD
+          </span>
           <span>
             <strong>Julio Deniz</strong>
             Responsable de planta, Talleres Bruma
@@ -130,7 +131,9 @@ import { ruta } from '../lib/ruta.js';
         <h2>¿Tu caso se parece a alguno de estos?</h2>
         <p>Te contamos en 30 minutos cómo lo abordaríamos.</p>
       </div>
-      <a class="boton boton--claro" href={ruta('/contacto')}>Pedir una demo</a>
+      <a class="boton boton--claro" href={ruta('/contacto')}>
+        Pedir una demo
+      </a>
     </div>
   </section>
 </Base>

@@ -1,16 +1,20 @@
 ---
-import '../styles/global.css';
-import Cabecera from '../components/Cabecera.astro';
-import Pie from '../components/Pie.astro';
-import { ruta } from '../lib/ruta.js';
+import '../styles/global.css'
+import Cabecera from '../components/Cabecera.astro'
+import Pie from '../components/Pie.astro'
+import { ruta } from '../lib/ruta.js'
 
 interface Props {
-  titulo: string;
-  descripcion: string;
-  noindex?: boolean;
+  titulo: string
+  descripcion: string
+  // La 404 no tiene URL propia: se sirve en cualquier ruta desconocida.
+  canonica?: boolean
 }
 
-const { titulo, descripcion, noindex = false } = Astro.props;
+const { titulo, descripcion, canonica = true } = Astro.props
+
+// URL absoluta de la pagina: `site` + la ruta, que ya incluye `base`.
+const urlCanonica = new URL(Astro.url.pathname, Astro.site).href
 ---
 
 <!doctype html>
@@ -18,10 +22,26 @@ const { titulo, descripcion, noindex = false } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Marca que hay JavaScript antes de pintar: el CSS solo oculta lo que se
+         revela al hacer scroll, y convierte el menu movil en desplegable, si
+         existe esta clase. -->
+    <script is:inline>
+      document.documentElement.classList.add('js')
+    </script>
     <link rel="icon" type="image/svg+xml" href={ruta('/favicon.svg')} />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <!-- Empresa ficticia con datos de contacto inventados: no debe aparecer en
+         buscadores. -->
+    <meta name="robots" content="noindex" />
+    {canonica && <link rel="canonical" href={urlCanonica} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Cauce" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <meta property="og:url" content={urlCanonica} />}
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <Cabecera />
@@ -35,17 +55,17 @@ const { titulo, descripcion, noindex = false } = Astro.props;
     <!-- Astro empaqueta este script y lo sirve como modulo con hash.
          Cada modulo se auto-desactiva si su HTML no esta en la página. -->
     <script>
-      import { iniciarNavegacion } from '../scripts/navegacion.js';
-      import { iniciarRevelado } from '../scripts/revelado.js';
-      import { iniciarPrecios } from '../scripts/precios.js';
-      import { iniciarFormulario } from '../scripts/formulario.js';
-      import { iniciarAnio } from '../scripts/anio.js';
+      import { iniciarNavegacion } from '../scripts/navegacion.js'
+      import { iniciarRevelado } from '../scripts/revelado.js'
+      import { iniciarPrecios } from '../scripts/precios.js'
+      import { iniciarFormulario } from '../scripts/formulario.js'
+      import { iniciarAnio } from '../scripts/anio.js'
 
-      iniciarNavegacion();
-      iniciarRevelado();
-      iniciarPrecios();
-      iniciarFormulario();
-      iniciarAnio();
+      iniciarNavegacion()
+      iniciarRevelado()
+      iniciarPrecios()
+      iniciarFormulario()
+      iniciarAnio()
     </script>
   </body>
 </html>
