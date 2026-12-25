@@ -178,6 +178,16 @@ Para que nada se fusione con el CI en rojo, `main` necesita una regla
 (**Settings → Rules → Rulesets**) que exija el check `build`. Conviene activar
 también **Automatically delete head branches** en **Settings → General**.
 
+### 5. Versiones forzadas (`overrides`)
+
+`package.json` fuerza `css-what` 8 y `domutils` 4. Astro 7.5 los trae a través de
+`svgo` y `css-select` 6, que piden versiones anteriores con vulnerabilidades
+(GHSA-4x64-245j-54h4 y GHSA-qx47-vpjg-465w). Dependabot no puede corregirlas: la
+única salida que encuentra es bajar Astro a la 5, y su actualización falla.
+
+Se pueden quitar cuando `svgo` pida `css-select` 7. Para comprobarlo:
+`npm view svgo dependencies.css-select`.
+
 ## Añadir páginas
 
 Crea un archivo en `src/pages/`; la ruta sale del nombre del archivo:
